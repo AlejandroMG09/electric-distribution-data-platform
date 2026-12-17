@@ -1,0 +1,64 @@
+# ==============================================================================
+# 1. Secretos, credenciales y alto riesgo (NUNCA subir)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.kdbx
+secrets/
+*credentials*.json
+standalone_admin_password.txt
+volumes/
+
+# ==============================================================================
+# 2. Datos generados, volúmenes y binarios pesados
+# ==============================================================================
+datos/
+benchmarks/datos/
+*.parquet
+*.dump
+*.gz
+*.zip
+*.tar
+*.tar.gz
+*.sha256
+
+# ==============================================================================
+# 3. Resultados y entregables exclusivos para evaluación del profesor
+# ==============================================================================
+respaldo/*
+!respaldo/.gitkeep
+entregas/*
+!entregas/.gitkeep
+benchmarks/resultados.csv
+benchmarks/hardware.txt
+docs/*.pdf
+docs/*.docx
+docs/capturas/
+docs/informe_img/
+docs/_datos_figuras/
+docs/guion_video.md
+docs/defensa_ensayo.md
+
+# ==============================================================================
+# 4. Python, logs, temporales y editores / SO
+# ==============================================================================
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.log
+*.tmp
+*.bak
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

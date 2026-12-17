@@ -1,0 +1,200 @@
+# ISW-623 · Proyecto Final · Grupo 10 (Distribución eléctrica)
+# Basado en el compose del curso (lake/) y en los Labs 4, 5, 8 y 9.
+# Los nombres, puertos y claves están fijados: los usan los scripts de scripts/, calidad/ y generadores/.
+#
+# Uso:  cp .env.example .env && docker compose up -d && ./scripts/bootstrap.sh
+name: isw623-g10
+
+services:
+  # ---------- Fuentes ----------
+  postgres-fuente:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-estudiante}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-isw623}
+      POSTGRES_DB: fuente
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "work_mem=16MB"]
+    ports: ["5433:5432"]
+    mem_limit: 512m
+    volumes: ["pgfuente_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d fuente"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["27017:27017"]
+    mem_limit: 512m
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--maxmemory", "100mb", "--maxmemory-policy", "allkeys-lru"]
+    ports: ["6379:6379"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:3.8.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # PLAINTEXT = dentro de Docker (kafka:9092) · EXTERNAL = desde la PC (localhost:29092)
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    ports: ["29092:29092"]
+    mem_limit: 768m
+    volumes: ["kafka_data:/var/lib/kafka/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 15s
+      retries: 10
+      start_period: 30s
+
+  # ---------- Data lake ----------
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-lakeadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-lakepass123}
+    ports: ["9000:9000", "9001:9001"]
+    mem_limit: 512m
+    volumes: ["minio_data:/data"]
+    # Imagen sin shell: no admite healthcheck con curl. minio-init reintenta hasta que responda.
+
+  minio-init:
+    image: cgr.dev/chainguard/minio-client:latest
+    depends_on: [minio]
+    restart: on-failure
+    environment:
+      # Alias "lake" para mc: lo usan scripts/bootstrap.sh y scripts/minio_seguridad.sh.
+      MC_HOST_lake: "http://${MINIO_ROOT_USER:-lakeadmin}:${MINIO_ROOT_PASSWORD:-lakepass123}@minio:9000"
+    entrypoint: ["mc"]
+    # Solo crea el bucket. Los prefijos raw/ rejected/ curated/ aparecen al escribir el primer objeto.
+    command: ["mb", "--ignore-existing", "lake/datalake"]
+
+  # ---------- Ingesta ----------
+  nifi:
+    image: apache/nifi:2.0.0
+    depends_on:
+      postgres-fuente: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      minio: {condition: service_started}
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USER:-admin}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:-nifiPass12345}   # NiFi exige >= 12 caracteres
+      NIFI_WEB_HTTPS_HOST: 0.0.0.0
+      NIFI_WEB_PROXY_HOST: "localhost:8443,127.0.0.1:8443"
+      NIFI_JVM_HEAP_INIT: 1g
+      NIFI_JVM_HEAP_MAX: 1536m
+    ports: ["8443:8443"]
+    mem_limit: 3g
+    volumes:
+      - ./datos/entrada:/data/entrada          # CSV de clima y tarifas
+      - ./drivers:/opt/nifi/drivers:ro         # driver JDBC de PostgreSQL (el compose del curso NO lo montaba)
+
+  # ---------- Orquestación ----------
+  airflow:
+    build: {context: ., dockerfile: Dockerfile.airflow}   # dependencias "horneadas": no descarga nada al arrancar
+    # Borra el .pid que deja un apagado (docker stop, reinicio de la PC): con él, el webserver no vuelve a levantar
+    command: ["bash", "-c", "rm -f /opt/airflow/airflow-webserver.pid && exec airflow standalone"]
+    depends_on:
+      postgres-dw: {condition: service_healthy}
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DW_DSN: "host=postgres-dw dbname=dw user=${POSTGRES_USER:-estudiante} password=${POSTGRES_PASSWORD:-isw623}"
+      # Patrón de curated (docs/contratos.md)
+      CURATED_GLOB: "s3://datalake/curated/*/*/*.parquet"
+      S3_ENDPOINT: "minio:9000"
+      S3_KEY: ${MINIO_ROOT_USER:-lakeadmin}
+      S3_SECRET: ${MINIO_ROOT_PASSWORD:-lakepass123}
+    ports: ["8080:8080"]
+    mem_limit: 2g
+    volumes: ["./dags:/opt/airflow/dags"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 120s
+
+  # ---------- Data warehouse y BI ----------
+  postgres-dw:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-estudiante}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-isw623}
+      POSTGRES_DB: dw
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=32MB", "-c", "max_connections=60"]
+    ports: ["5434:5432"]
+    mem_limit: 768m
+    volumes: ["pgdw_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d dw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  metabase:
+    image: metabase/metabase:v0.50.26
+    depends_on:
+      postgres-dw: {condition: service_healthy}
+    environment:
+      JAVA_OPTS: "-Xmx768m"
+      MB_DB_FILE: /metabase-data/metabase.db
+    ports: ["3000:3000"]
+    mem_limit: 1g
+    volumes: ["metabase_data:/metabase-data"]
+
+  # ---------- Herramientas (a demanda, no arranca con `up`) ----------
+  tools:
+    build: {context: ., dockerfile: Dockerfile.tools}
+    profiles: ["tools"]
+    working_dir: /work
+    volumes: ["./:/work"]
+    mem_limit: 1g
+    environment:
+      PG_USER: ${POSTGRES_USER:-estudiante}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:-isw623}
+      PG_FUENTE_HOST: postgres-fuente
+      PG_DW_HOST: postgres-dw
+      MONGO_URI: mongodb://mongo:27017
+      REDIS_HOST: redis
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: lecturas_medidores
+      S3_ENDPOINT: "minio:9000"
+      S3_KEY: ${MINIO_ROOT_USER:-lakeadmin}
+      S3_SECRET: ${MINIO_ROOT_PASSWORD:-lakepass123}
+
+volumes:
+  pgfuente_data:
+  pgdw_data:
+  mongo_data:
+  kafka_data:
+  minio_data:
+  metabase_data:

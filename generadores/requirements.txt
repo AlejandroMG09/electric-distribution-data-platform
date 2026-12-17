@@ -1,0 +1,7 @@
+# Versiones con las que se verificó el determinismo byte a byte (generar.py).
+numpy==2.5.5
+Faker==40.63.0
+# Solo para cargar_fuentes.py / productor_kafka.py / simular_cambios.py (ya están en Dockerfile.tools)
+psycopg2-binary
+pymongo
+kafka-python

@@ -1,0 +1,8 @@
+# Contenedor de herramientas: generador de datos, calidad (DuckDB), cargas y benchmarks.
+# Se ejecuta a demanda:  docker compose run --rm tools python <script>
+FROM python:3.12-slim
+# numpy y Faker fijados: con estas versiones el generador produce los mismos bytes (ver generadores/requirements.txt)
+RUN pip install --no-cache-dir numpy==2.5.5 Faker==40.63.0 duckdb pyarrow pandas psycopg2-binary pymongo redis kafka-python boto3
+# Extensión httpfs de DuckDB (leer/escribir s3://) descargada AL CONSTRUIR: así funciona sin internet
+RUN python -c "import duckdb; duckdb.connect().execute('INSTALL httpfs')"
+WORKDIR /work

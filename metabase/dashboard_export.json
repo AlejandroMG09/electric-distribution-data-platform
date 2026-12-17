@@ -1,0 +1,3329 @@
+{
+  "dashboard": {
+    "description": "ISW-623 Grupo 10: picos de demanda, pérdidas por zona y clientes atípicos",
+    "archived": false,
+    "view_count": 0,
+    "collection_position": null,
+    "dashcards": [
+      {
+        "size_x": 6,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Energía entregada por los medidores de cabecera menos la registrada por los clientes, en %. Normal: 4 a 6 %.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "pct_perdida",
+              "field_ref": [
+                "field",
+                "pct_perdida",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "pct_perdida",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 6.1,
+                    "q1": 6.1,
+                    "q3": 6.1,
+                    "max": 6.1,
+                    "sd": null,
+                    "avg": 6.1
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Pérdida de energía sobre lo registrado (%)",
+          "last_used_at": "2026-12-07T22:21:04.880491Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:04.880491Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT ROUND(100 * SUM(kwh_perdida) / NULLIF(SUM(kwh_clientes), 0), 1) AS pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 27,
+          "parameter_mappings": [],
+          "display": "scalar",
+          "entity_id": "VYLKcXkJWwo6Ii3ALUks9",
+          "collection_preview": true,
+          "visualization_settings": {
+            "scalar.suffix": " %"
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:04.880491Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 0,
+        "id": 32,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 27,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 27,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 27,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 27,
+        "entity_id": "9MnEnkqiQulY8uOZ62lvJ",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 0
+      },
+      {
+        "size_x": 12,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Pregunta 1: ¿cuándo ocurren los picos? Demanda coincidente media (kW) por hora de Costa Rica, separando fines de semana.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "hora_cr",
+              "field_ref": [
+                "field",
+                "hora_cr",
+                {
+                  "base-type": "type/Integer"
+                }
+              ],
+              "base_type": "type/Integer",
+              "effective_type": "type/Integer",
+              "name": "hora_cr",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 0.0,
+                    "q1": 0.0,
+                    "q3": 0.0,
+                    "max": 0.0,
+                    "sd": null,
+                    "avg": 0.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "tipo_dia",
+              "field_ref": [
+                "field",
+                "tipo_dia",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "tipo_dia",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 12.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "demanda_kw",
+              "field_ref": [
+                "field",
+                "demanda_kw",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "demanda_kw",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 489.0,
+                    "q1": 489.0,
+                    "q3": 489.0,
+                    "max": 489.0,
+                    "sd": null,
+                    "avg": 489.0
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "La demanda llega a su pico a las 19 h",
+          "last_used_at": "2026-12-07T22:21:06.439056Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:06.439056Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "WITH h AS (\n  SELECT fecha_cr, hora_cr, es_fin_semana, SUM(demanda_coincidente_kw) AS kw\n  FROM dw.v_consumo_zona_hora\n  WHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\n  GROUP BY fecha_cr, hora_cr, es_fin_semana)\nSELECT hora_cr, CASE WHEN es_fin_semana THEN 'fin de semana' ELSE 'entre semana' END AS tipo_dia, ROUND(AVG(kw)) AS demanda_kw\nFROM h GROUP BY hora_cr, es_fin_semana ORDER BY hora_cr, tipo_dia",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 28,
+          "parameter_mappings": [],
+          "display": "line",
+          "entity_id": "xE3b1AYBf8n84-Yv46y8t",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "hora_cr",
+              "tipo_dia"
+            ],
+            "graph.x_axis.title_text": "Hora (Costa Rica)",
+            "graph.y_axis.title_text": "Demanda coincidente media (kW)",
+            "graph.metrics": [
+              "demanda_kw"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:06.439056Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 0,
+        "id": 33,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 28,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 28,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 28,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 28,
+        "entity_id": "6ildZncmrrqDHmwnYBFKP",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 8
+      },
+      {
+        "size_x": 12,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Energía (kWh) por franja horaria y segmento. Sin filtros: el residencial consume más de noche, el comercial de tarde y el industrial casi no varía.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "franja",
+              "field_ref": [
+                "field",
+                "franja",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "franja",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 9.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "segmento",
+              "field_ref": [
+                "field",
+                "segmento",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "segmento",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 9.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "kwh",
+              "field_ref": [
+                "field",
+                "kwh",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "kwh",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 4893.0,
+                    "q1": 4893.0,
+                    "q3": 4893.0,
+                    "max": 4893.0,
+                    "sd": null,
+                    "avg": 4893.0
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Cada segmento tiene su franja fuerte",
+          "last_used_at": "2026-12-07T22:21:07.647241Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:07.647241Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT franja, segmento, ROUND(SUM(kwh)) AS kwh\nFROM dw.v_consumo_zona_hora\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY franja, segmento\nORDER BY CASE franja WHEN 'madrugada' THEN 1 WHEN 'manana' THEN 2 WHEN 'tarde' THEN 3 ELSE 4 END, segmento",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 29,
+          "parameter_mappings": [],
+          "display": "bar",
+          "entity_id": "A3UZJ9GjNkXKb2P8yQkVZ",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "franja",
+              "segmento"
+            ],
+            "stackable.stack_type": "stacked",
+            "graph.x_axis.title_text": "Franja (hora CR)",
+            "graph.y_axis.title_text": "kWh",
+            "graph.metrics": [
+              "kwh"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:07.647241Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 12,
+        "id": 34,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 29,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 29,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 29,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 29,
+        "entity_id": "HR_9rEWhHAjtzcy-mrmTP",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 8
+      },
+      {
+        "size_x": 9,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Pregunta 2: ¿qué zonas tienen pérdidas anómalas? Línea de meta en 10 %.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "zona",
+              "field_ref": [
+                "field",
+                "zona",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "zona",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 7.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "pct_perdida",
+              "field_ref": [
+                "field",
+                "pct_perdida",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "pct_perdida",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 12.3,
+                    "q1": 12.3,
+                    "q3": 12.3,
+                    "max": 12.3,
+                    "sd": null,
+                    "avg": 12.3
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Pocosol y Pital pierden más de 10 %",
+          "last_used_at": "2026-12-07T22:21:07.748411Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:07.748411Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT zona, ROUND(100 * SUM(kwh_perdida) / NULLIF(SUM(kwh_clientes), 0), 1) AS pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY zona ORDER BY pct_perdida DESC",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 30,
+          "parameter_mappings": [],
+          "display": "bar",
+          "entity_id": "URSlqkoW1rrEFDgxP8Mtk",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "zona"
+            ],
+            "graph.show_values": true,
+            "graph.show_goal": true,
+            "graph.goal_value": 10,
+            "graph.goal_label": "Umbral 10 %",
+            "graph.y_axis.title_text": "Pérdida (%)",
+            "graph.metrics": [
+              "pct_perdida"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:07.748411Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 6,
+        "id": 35,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 30,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 30,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 30,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 30,
+        "entity_id": "igY8inYCfOG3B746WS8c8",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 0
+      },
+      {
+        "size_x": 9,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Pérdida diaria (%) por zona. Línea de meta en 10 %.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "fecha_cr",
+              "field_ref": [
+                "field",
+                "fecha_cr",
+                {
+                  "base-type": "type/Date"
+                }
+              ],
+              "base_type": "type/Date",
+              "effective_type": "type/Date",
+              "name": "fecha_cr",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/DateTime": {
+                    "earliest": "2026-10-01T00:00:00Z",
+                    "latest": "2026-10-01T00:00:00Z"
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "zona",
+              "field_ref": [
+                "field",
+                "zona",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "zona",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 12.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "pct_perdida",
+              "field_ref": [
+                "field",
+                "pct_perdida",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "pct_perdida",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 4.93,
+                    "q1": 4.93,
+                    "q3": 4.93,
+                    "max": 4.93,
+                    "sd": null,
+                    "avg": 4.93
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Pital salta el 15-oct; Pocosol, siempre",
+          "last_used_at": "2026-12-07T22:21:07.873002Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:07.873002Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT fecha_cr, zona, pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nORDER BY fecha_cr, zona",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 31,
+          "parameter_mappings": [],
+          "display": "line",
+          "entity_id": "EYBIMbyByNOl5mUhHBc4h",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "fecha_cr",
+              "zona"
+            ],
+            "graph.show_goal": true,
+            "graph.goal_value": 10,
+            "graph.goal_label": "Umbral 10 %",
+            "graph.y_axis.title_text": "Pérdida (%)",
+            "graph.metrics": [
+              "pct_perdida"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:07.873002Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 15,
+        "id": 36,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 31,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 31,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 31,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 31,
+        "entity_id": "y3JOQSZajy_2chLNEtxc-",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 0
+      },
+      {
+        "size_x": 14,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Pregunta 3: consumo diario medio de los últimos 14 días frente a la mediana de su segmento (cliente seudonimizado).",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "cliente_pseudo",
+              "field_ref": [
+                "field",
+                "cliente_pseudo",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "cliente_pseudo",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 16.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "segmento",
+              "field_ref": [
+                "field",
+                "segmento",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "segmento",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 11.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "zona",
+              "field_ref": [
+                "field",
+                "zona",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "zona",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 7.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "kwh_dia",
+              "field_ref": [
+                "field",
+                "kwh_dia",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "kwh_dia",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 41.06,
+                    "q1": 41.06,
+                    "q3": 41.06,
+                    "max": 41.06,
+                    "sd": null,
+                    "avg": 41.06
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "mediana_segmento",
+              "field_ref": [
+                "field",
+                "mediana_segmento",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "mediana_segmento",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 10.26,
+                    "q1": 10.26,
+                    "q3": 10.26,
+                    "max": 10.26,
+                    "sd": null,
+                    "avg": 10.26
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "razon",
+              "field_ref": [
+                "field",
+                "razon",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "razon",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 4.0,
+                    "q1": 4.0,
+                    "q3": 4.0,
+                    "max": 4.0,
+                    "sd": null,
+                    "avg": 4.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "clasificacion",
+              "field_ref": [
+                "field",
+                "clasificacion",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "clasificacion",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 12.0
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Consumo atípico: 14 días vs. su segmento",
+          "last_used_at": "2026-12-07T22:21:09.269994Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:09.269994Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "WITH fin AS (\n  SELECT MAX(fecha_cr) AS f FROM dw.v_consumo_cliente_dia WHERE 1 = 1 [[AND fecha_cr <= {{hasta}}]]),\nc AS (\n  SELECT v.cliente_pseudo, v.segmento, v.zona, SUM(v.kwh) / COUNT(DISTINCT v.fecha_cr) AS kwh_dia\n  FROM dw.v_consumo_cliente_dia v, fin\n  WHERE v.fecha_cr > fin.f - 14 AND v.fecha_cr <= fin.f\n  GROUP BY v.cliente_pseudo, v.segmento, v.zona),\nm AS (\n  SELECT segmento, percentile_cont(0.5) WITHIN GROUP (ORDER BY kwh_dia) AS mediana FROM c GROUP BY segmento)\nSELECT c.cliente_pseudo, c.segmento, c.zona, ROUND(c.kwh_dia::NUMERIC, 2) AS kwh_dia, ROUND(m.mediana::NUMERIC, 2) AS mediana_segmento,\n       ROUND((c.kwh_dia / NULLIF(m.mediana, 0))::NUMERIC, 2) AS razon,\n       CASE WHEN c.kwh_dia / NULLIF(m.mediana, 0) > 2.5 THEN 'sobreconsumo' ELSE 'subregistro' END AS clasificacion\nFROM c JOIN m USING (segmento)\nWHERE (c.kwh_dia / NULLIF(m.mediana, 0) > 2.5 OR c.kwh_dia / NULLIF(m.mediana, 0) < 0.2) [[AND c.zona = {{zona}}]]\nORDER BY razon DESC",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 32,
+          "parameter_mappings": [],
+          "display": "table",
+          "entity_id": "Cn0D58lTAaj5W8ozji9_s",
+          "collection_preview": true,
+          "visualization_settings": {},
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:09.269994Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 0,
+        "id": 37,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 32,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 32,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 32,
+        "entity_id": "XuJdfvq4P2MyhhPgEAHWB",
+        "visualization_settings": {},
+        "size_y": 9,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 16
+      },
+      {
+        "size_x": 10,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Averías por causa y tipo (fuente MongoDB). Sin filtros: lluvia (30 %) y viento (21 %) suman la mitad.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "causa",
+              "field_ref": [
+                "field",
+                "causa",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "causa",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 6.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "tipo",
+              "field_ref": [
+                "field",
+                "tipo",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "tipo",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 11.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "averias",
+              "field_ref": [
+                "field",
+                "averias",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "averias",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 21.0,
+                    "q1": 21.0,
+                    "q3": 21.0,
+                    "max": 21.0,
+                    "sd": null,
+                    "avg": 21.0
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Averías por causa y tipo",
+          "last_used_at": "2026-12-07T22:21:09.356132Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:09.356132Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT causa, tipo, SUM(averias) AS averias\nFROM dw.v_averias_zona\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY causa, tipo ORDER BY SUM(averias) DESC",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 33,
+          "parameter_mappings": [],
+          "display": "bar",
+          "entity_id": "xhFrNeHIT0vPxX7hwHSHA",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "causa",
+              "tipo"
+            ],
+            "stackable.stack_type": "stacked",
+            "graph.y_axis.title_text": "Averías",
+            "graph.metrics": [
+              "averias"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:09.356132Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 14,
+        "id": 38,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 33,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 33,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 33,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 33,
+        "entity_id": "L-UYpwmQBHtr5OaadDlQ1",
+        "visualization_settings": {},
+        "size_y": 9,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 16
+      },
+      {
+        "size_x": 24,
+        "dashboard_tab_id": null,
+        "series": [],
+        "action_id": null,
+        "collection_authority_level": null,
+        "card": {
+          "cache_invalidated_at": null,
+          "description": "Facturas por fecha de emisión (agosto a noviembre de 2026, que cobran de julio a octubre), con la tarifa vigente de cada una.",
+          "archived": false,
+          "view_count": 0,
+          "collection_position": null,
+          "table_id": null,
+          "result_metadata": [
+            {
+              "display_name": "zona",
+              "field_ref": [
+                "field",
+                "zona",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "zona",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 12.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "tarifa",
+              "field_ref": [
+                "field",
+                "tarifa",
+                {
+                  "base-type": "type/Text"
+                }
+              ],
+              "base_type": "type/Text",
+              "effective_type": "type/Text",
+              "name": "tarifa",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Text": {
+                    "percent-json": 0.0,
+                    "percent-url": 0.0,
+                    "percent-email": 0.0,
+                    "percent-state": 0.0,
+                    "average-length": 4.0
+                  }
+                }
+              }
+            },
+            {
+              "display_name": "monto_crc",
+              "field_ref": [
+                "field",
+                "monto_crc",
+                {
+                  "base-type": "type/Decimal"
+                }
+              ],
+              "base_type": "type/Decimal",
+              "effective_type": "type/Decimal",
+              "name": "monto_crc",
+              "semantic_type": null,
+              "fingerprint": {
+                "global": {
+                  "distinct-count": 1,
+                  "nil%": 0.0
+                },
+                "type": {
+                  "type/Number": {
+                    "min": 6724081.0,
+                    "q1": 6724081.0,
+                    "q3": 6724081.0,
+                    "max": 6724081.0,
+                    "sd": null,
+                    "avg": 6724081.0
+                  }
+                }
+              }
+            }
+          ],
+          "initially_published_at": null,
+          "can_write": true,
+          "database_id": 2,
+          "enable_embedding": false,
+          "collection_id": null,
+          "query_type": "native",
+          "name": "Monto facturado por zona y tarifa (₡)",
+          "last_used_at": "2026-12-07T22:21:09.446489Z",
+          "type": "question",
+          "query_average_duration": null,
+          "creator_id": 1,
+          "moderation_reviews": [],
+          "updated_at": "2026-12-07T22:21:09.446489Z",
+          "made_public_by_id": null,
+          "embedding_params": null,
+          "cache_ttl": null,
+          "dataset_query": {
+            "type": "native",
+            "database": 2,
+            "native": {
+              "query": "SELECT zona, tarifa, ROUND(SUM(monto_total_crc)) AS monto_crc\nFROM dw.v_facturacion_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY zona, tarifa ORDER BY zona, tarifa",
+              "template-tags": {
+                "zona": {
+                  "id": "t-zona",
+                  "name": "zona",
+                  "display-name": "Zona",
+                  "type": "text"
+                },
+                "desde": {
+                  "id": "t-desde",
+                  "name": "desde",
+                  "display-name": "Desde",
+                  "type": "date"
+                },
+                "hasta": {
+                  "id": "t-hasta",
+                  "name": "hasta",
+                  "display-name": "Hasta",
+                  "type": "date"
+                }
+              }
+            }
+          },
+          "id": 34,
+          "parameter_mappings": [],
+          "display": "bar",
+          "entity_id": "WWuFzB-wzVgBsATzIVfyR",
+          "collection_preview": true,
+          "visualization_settings": {
+            "graph.dimensions": [
+              "zona",
+              "tarifa"
+            ],
+            "stackable.stack_type": "stacked",
+            "graph.y_axis.title_text": "Monto facturado (₡)",
+            "graph.metrics": [
+              "monto_crc"
+            ]
+          },
+          "metabase_version": "v0.50.26 (5a65f46)",
+          "parameters": [],
+          "created_at": "2026-12-07T22:21:09.446489Z",
+          "public_uuid": null
+        },
+        "updated_at": "2026-12-07T22:21:09.645225Z",
+        "col": 0,
+        "id": 39,
+        "parameter_mappings": [
+          {
+            "parameter_id": "p_zona",
+            "card_id": 34,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "zona"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_desde",
+            "card_id": 34,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "desde"
+              ]
+            ]
+          },
+          {
+            "parameter_id": "p_hasta",
+            "card_id": 34,
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "hasta"
+              ]
+            ]
+          }
+        ],
+        "card_id": 34,
+        "entity_id": "iycJnbhOEEd0CZYlZG5Qh",
+        "visualization_settings": {},
+        "size_y": 8,
+        "dashboard_id": 2,
+        "created_at": "2026-12-07T22:21:09.645225Z",
+        "row": 25
+      }
+    ],
+    "param_values": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "tabs": [],
+    "enable_embedding": false,
+    "collection_id": null,
+    "show_in_getting_started": false,
+    "name": "Distribución eléctrica — San Carlos",
+    "width": "fixed",
+    "caveats": null,
+    "collection_authority_level": null,
+    "creator_id": 1,
+    "updated_at": "2026-12-07T22:21:09.645225Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "last_used_param_values": {},
+    "id": 2,
+    "position": null,
+    "entity_id": "QUzf9Z-B4Lj8tU4XdcIPm",
+    "param_fields": null,
+    "last-edit-info": {
+      "id": 1,
+      "email": "admin@isw623.local",
+      "first_name": "Admin",
+      "last_name": "ISW623",
+      "timestamp": "2026-12-07T22:21:09.774257Z"
+    },
+    "collection": {
+      "metabase.models.collection.root/is-root?": true,
+      "authority_level": null,
+      "name": "Nuestra Analítica",
+      "is_personal": false,
+      "id": "root",
+      "can_write": true
+    },
+    "parameters": [
+      {
+        "id": "p_zona",
+        "name": "Zona",
+        "slug": "zona",
+        "type": "string/=",
+        "sectionId": "string",
+        "values_source_type": "static-list",
+        "values_source_config": {
+          "values": [
+            "Aguas Zarcas",
+            "Cutris",
+            "Florencia",
+            "La Fortuna",
+            "Pital",
+            "Pocosol",
+            "Quesada",
+            "Venecia"
+          ]
+        }
+      },
+      {
+        "id": "p_desde",
+        "name": "Desde",
+        "slug": "desde",
+        "type": "date/single",
+        "sectionId": "date"
+      },
+      {
+        "id": "p_hasta",
+        "name": "Hasta",
+        "slug": "hasta",
+        "type": "date/single",
+        "sectionId": "date"
+      }
+    ],
+    "auto_apply_filters": true,
+    "created_at": "2026-12-07T22:21:09.504794Z",
+    "public_uuid": null,
+    "points_of_interest": null
+  },
+  "tarjetas": {
+    "kpi_perdida": {
+      "cache_invalidated_at": null,
+      "description": "Energía entregada por los medidores de cabecera menos la registrada por los clientes, en %. Normal: 4 a 6 %.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "pct_perdida",
+          "field_ref": [
+            "field",
+            "pct_perdida",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "pct_perdida",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 6.1,
+                "q1": 6.1,
+                "q3": 6.1,
+                "max": 6.1,
+                "sd": null,
+                "avg": 6.1
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Pérdida de energía sobre lo registrado (%)",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:04.880491Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:04.880491Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT ROUND(100 * SUM(kwh_perdida) / NULLIF(SUM(kwh_clientes), 0), 1) AS pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 27,
+      "parameter_mappings": [],
+      "display": "scalar",
+      "entity_id": "VYLKcXkJWwo6Ii3ALUks9",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:04.930292Z"
+      },
+      "visualization_settings": {
+        "scalar.suffix": " %"
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:04.880491Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "picos": {
+      "cache_invalidated_at": null,
+      "description": "Pregunta 1: ¿cuándo ocurren los picos? Demanda coincidente media (kW) por hora de Costa Rica, separando fines de semana.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "hora_cr",
+          "field_ref": [
+            "field",
+            "hora_cr",
+            {
+              "base-type": "type/Integer"
+            }
+          ],
+          "base_type": "type/Integer",
+          "effective_type": "type/Integer",
+          "name": "hora_cr",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 0.0,
+                "q1": 0.0,
+                "q3": 0.0,
+                "max": 0.0,
+                "sd": null,
+                "avg": 0.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "tipo_dia",
+          "field_ref": [
+            "field",
+            "tipo_dia",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "tipo_dia",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 12.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "demanda_kw",
+          "field_ref": [
+            "field",
+            "demanda_kw",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "demanda_kw",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 489.0,
+                "q1": 489.0,
+                "q3": 489.0,
+                "max": 489.0,
+                "sd": null,
+                "avg": 489.0
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "La demanda llega a su pico a las 19 h",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:06.439056Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:06.439056Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "WITH h AS (\n  SELECT fecha_cr, hora_cr, es_fin_semana, SUM(demanda_coincidente_kw) AS kw\n  FROM dw.v_consumo_zona_hora\n  WHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\n  GROUP BY fecha_cr, hora_cr, es_fin_semana)\nSELECT hora_cr, CASE WHEN es_fin_semana THEN 'fin de semana' ELSE 'entre semana' END AS tipo_dia, ROUND(AVG(kw)) AS demanda_kw\nFROM h GROUP BY hora_cr, es_fin_semana ORDER BY hora_cr, tipo_dia",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 28,
+      "parameter_mappings": [],
+      "display": "line",
+      "entity_id": "xE3b1AYBf8n84-Yv46y8t",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:06.450498Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "hora_cr",
+          "tipo_dia"
+        ],
+        "graph.x_axis.title_text": "Hora (Costa Rica)",
+        "graph.y_axis.title_text": "Demanda coincidente media (kW)",
+        "graph.metrics": [
+          "demanda_kw"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:06.439056Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "franjas": {
+      "cache_invalidated_at": null,
+      "description": "Energía (kWh) por franja horaria y segmento. Sin filtros: el residencial consume más de noche, el comercial de tarde y el industrial casi no varía.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "franja",
+          "field_ref": [
+            "field",
+            "franja",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "franja",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 9.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "segmento",
+          "field_ref": [
+            "field",
+            "segmento",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "segmento",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 9.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "kwh",
+          "field_ref": [
+            "field",
+            "kwh",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "kwh",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 4893.0,
+                "q1": 4893.0,
+                "q3": 4893.0,
+                "max": 4893.0,
+                "sd": null,
+                "avg": 4893.0
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Cada segmento tiene su franja fuerte",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:07.647241Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:07.647241Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT franja, segmento, ROUND(SUM(kwh)) AS kwh\nFROM dw.v_consumo_zona_hora\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY franja, segmento\nORDER BY CASE franja WHEN 'madrugada' THEN 1 WHEN 'manana' THEN 2 WHEN 'tarde' THEN 3 ELSE 4 END, segmento",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 29,
+      "parameter_mappings": [],
+      "display": "bar",
+      "entity_id": "A3UZJ9GjNkXKb2P8yQkVZ",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:07.661031Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "franja",
+          "segmento"
+        ],
+        "stackable.stack_type": "stacked",
+        "graph.x_axis.title_text": "Franja (hora CR)",
+        "graph.y_axis.title_text": "kWh",
+        "graph.metrics": [
+          "kwh"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:07.647241Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "perdida_zona": {
+      "cache_invalidated_at": null,
+      "description": "Pregunta 2: ¿qué zonas tienen pérdidas anómalas? Línea de meta en 10 %.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "zona",
+          "field_ref": [
+            "field",
+            "zona",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "zona",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 7.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "pct_perdida",
+          "field_ref": [
+            "field",
+            "pct_perdida",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "pct_perdida",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 12.3,
+                "q1": 12.3,
+                "q3": 12.3,
+                "max": 12.3,
+                "sd": null,
+                "avg": 12.3
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Pocosol y Pital pierden más de 10 %",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:07.748411Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:07.748411Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT zona, ROUND(100 * SUM(kwh_perdida) / NULLIF(SUM(kwh_clientes), 0), 1) AS pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY zona ORDER BY pct_perdida DESC",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 30,
+      "parameter_mappings": [],
+      "display": "bar",
+      "entity_id": "URSlqkoW1rrEFDgxP8Mtk",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:07.761097Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "zona"
+        ],
+        "graph.show_values": true,
+        "graph.show_goal": true,
+        "graph.goal_value": 10,
+        "graph.goal_label": "Umbral 10 %",
+        "graph.y_axis.title_text": "Pérdida (%)",
+        "graph.metrics": [
+          "pct_perdida"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:07.748411Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "perdida_dia": {
+      "cache_invalidated_at": null,
+      "description": "Pérdida diaria (%) por zona. Línea de meta en 10 %.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "fecha_cr",
+          "field_ref": [
+            "field",
+            "fecha_cr",
+            {
+              "base-type": "type/Date"
+            }
+          ],
+          "base_type": "type/Date",
+          "effective_type": "type/Date",
+          "name": "fecha_cr",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/DateTime": {
+                "earliest": "2026-10-01T00:00:00Z",
+                "latest": "2026-10-01T00:00:00Z"
+              }
+            }
+          }
+        },
+        {
+          "display_name": "zona",
+          "field_ref": [
+            "field",
+            "zona",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "zona",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 12.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "pct_perdida",
+          "field_ref": [
+            "field",
+            "pct_perdida",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "pct_perdida",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 4.93,
+                "q1": 4.93,
+                "q3": 4.93,
+                "max": 4.93,
+                "sd": null,
+                "avg": 4.93
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Pital salta el 15-oct; Pocosol, siempre",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:07.873002Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:07.873002Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT fecha_cr, zona, pct_perdida\nFROM dw.v_perdidas_zona_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nORDER BY fecha_cr, zona",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 31,
+      "parameter_mappings": [],
+      "display": "line",
+      "entity_id": "EYBIMbyByNOl5mUhHBc4h",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:07.883179Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "fecha_cr",
+          "zona"
+        ],
+        "graph.show_goal": true,
+        "graph.goal_value": 10,
+        "graph.goal_label": "Umbral 10 %",
+        "graph.y_axis.title_text": "Pérdida (%)",
+        "graph.metrics": [
+          "pct_perdida"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:07.873002Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "atipicos": {
+      "cache_invalidated_at": null,
+      "description": "Pregunta 3: consumo diario medio de los últimos 14 días frente a la mediana de su segmento (cliente seudonimizado).",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "cliente_pseudo",
+          "field_ref": [
+            "field",
+            "cliente_pseudo",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "cliente_pseudo",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 16.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "segmento",
+          "field_ref": [
+            "field",
+            "segmento",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "segmento",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 11.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "zona",
+          "field_ref": [
+            "field",
+            "zona",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "zona",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 7.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "kwh_dia",
+          "field_ref": [
+            "field",
+            "kwh_dia",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "kwh_dia",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 41.06,
+                "q1": 41.06,
+                "q3": 41.06,
+                "max": 41.06,
+                "sd": null,
+                "avg": 41.06
+              }
+            }
+          }
+        },
+        {
+          "display_name": "mediana_segmento",
+          "field_ref": [
+            "field",
+            "mediana_segmento",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "mediana_segmento",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 10.26,
+                "q1": 10.26,
+                "q3": 10.26,
+                "max": 10.26,
+                "sd": null,
+                "avg": 10.26
+              }
+            }
+          }
+        },
+        {
+          "display_name": "razon",
+          "field_ref": [
+            "field",
+            "razon",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "razon",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 4.0,
+                "q1": 4.0,
+                "q3": 4.0,
+                "max": 4.0,
+                "sd": null,
+                "avg": 4.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "clasificacion",
+          "field_ref": [
+            "field",
+            "clasificacion",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "clasificacion",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 12.0
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Consumo atípico: 14 días vs. su segmento",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:09.269994Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:09.269994Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "WITH fin AS (\n  SELECT MAX(fecha_cr) AS f FROM dw.v_consumo_cliente_dia WHERE 1 = 1 [[AND fecha_cr <= {{hasta}}]]),\nc AS (\n  SELECT v.cliente_pseudo, v.segmento, v.zona, SUM(v.kwh) / COUNT(DISTINCT v.fecha_cr) AS kwh_dia\n  FROM dw.v_consumo_cliente_dia v, fin\n  WHERE v.fecha_cr > fin.f - 14 AND v.fecha_cr <= fin.f\n  GROUP BY v.cliente_pseudo, v.segmento, v.zona),\nm AS (\n  SELECT segmento, percentile_cont(0.5) WITHIN GROUP (ORDER BY kwh_dia) AS mediana FROM c GROUP BY segmento)\nSELECT c.cliente_pseudo, c.segmento, c.zona, ROUND(c.kwh_dia::NUMERIC, 2) AS kwh_dia, ROUND(m.mediana::NUMERIC, 2) AS mediana_segmento,\n       ROUND((c.kwh_dia / NULLIF(m.mediana, 0))::NUMERIC, 2) AS razon,\n       CASE WHEN c.kwh_dia / NULLIF(m.mediana, 0) > 2.5 THEN 'sobreconsumo' ELSE 'subregistro' END AS clasificacion\nFROM c JOIN m USING (segmento)\nWHERE (c.kwh_dia / NULLIF(m.mediana, 0) > 2.5 OR c.kwh_dia / NULLIF(m.mediana, 0) < 0.2) [[AND c.zona = {{zona}}]]\nORDER BY razon DESC",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 32,
+      "parameter_mappings": [],
+      "display": "table",
+      "entity_id": "Cn0D58lTAaj5W8ozji9_s",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:09.282108Z"
+      },
+      "visualization_settings": {},
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:09.269994Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "averias": {
+      "cache_invalidated_at": null,
+      "description": "Averías por causa y tipo (fuente MongoDB). Sin filtros: lluvia (30 %) y viento (21 %) suman la mitad.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "causa",
+          "field_ref": [
+            "field",
+            "causa",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "causa",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 6.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "tipo",
+          "field_ref": [
+            "field",
+            "tipo",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "tipo",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 11.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "averias",
+          "field_ref": [
+            "field",
+            "averias",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "averias",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 21.0,
+                "q1": 21.0,
+                "q3": 21.0,
+                "max": 21.0,
+                "sd": null,
+                "avg": 21.0
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Averías por causa y tipo",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:09.356132Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:09.356132Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT causa, tipo, SUM(averias) AS averias\nFROM dw.v_averias_zona\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY causa, tipo ORDER BY SUM(averias) DESC",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 33,
+      "parameter_mappings": [],
+      "display": "bar",
+      "entity_id": "xhFrNeHIT0vPxX7hwHSHA",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:09.371589Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "causa",
+          "tipo"
+        ],
+        "stackable.stack_type": "stacked",
+        "graph.y_axis.title_text": "Averías",
+        "graph.metrics": [
+          "averias"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:09.356132Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    },
+    "facturacion": {
+      "cache_invalidated_at": null,
+      "description": "Facturas por fecha de emisión (agosto a noviembre de 2026, que cobran de julio a octubre), con la tarifa vigente de cada una.",
+      "archived": false,
+      "view_count": 0,
+      "collection_position": null,
+      "table_id": null,
+      "can_run_adhoc_query": true,
+      "result_metadata": [
+        {
+          "display_name": "zona",
+          "field_ref": [
+            "field",
+            "zona",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "zona",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 12.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "tarifa",
+          "field_ref": [
+            "field",
+            "tarifa",
+            {
+              "base-type": "type/Text"
+            }
+          ],
+          "base_type": "type/Text",
+          "effective_type": "type/Text",
+          "name": "tarifa",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Text": {
+                "percent-json": 0.0,
+                "percent-url": 0.0,
+                "percent-email": 0.0,
+                "percent-state": 0.0,
+                "average-length": 4.0
+              }
+            }
+          }
+        },
+        {
+          "display_name": "monto_crc",
+          "field_ref": [
+            "field",
+            "monto_crc",
+            {
+              "base-type": "type/Decimal"
+            }
+          ],
+          "base_type": "type/Decimal",
+          "effective_type": "type/Decimal",
+          "name": "monto_crc",
+          "semantic_type": null,
+          "fingerprint": {
+            "global": {
+              "distinct-count": 1,
+              "nil%": 0.0
+            },
+            "type": {
+              "type/Number": {
+                "min": 6724081.0,
+                "q1": 6724081.0,
+                "q3": 6724081.0,
+                "max": 6724081.0,
+                "sd": null,
+                "avg": 6724081.0
+              }
+            }
+          }
+        }
+      ],
+      "creator": {
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_login": "2026-12-07T22:21:10.039532Z",
+        "is_qbnewb": true,
+        "is_superuser": true,
+        "id": 1,
+        "last_name": "ISW623",
+        "date_joined": "2026-12-07T22:21:03.776204Z",
+        "common_name": "Admin ISW623"
+      },
+      "initially_published_at": null,
+      "can_write": true,
+      "database_id": 2,
+      "enable_embedding": false,
+      "collection_id": null,
+      "query_type": "native",
+      "name": "Monto facturado por zona y tarifa (₡)",
+      "last_query_start": null,
+      "dashboard_count": 1,
+      "last_used_at": "2026-12-07T22:21:09.446489Z",
+      "type": "question",
+      "average_query_time": null,
+      "creator_id": 1,
+      "moderation_reviews": [],
+      "updated_at": "2026-12-07T22:21:09.446489Z",
+      "made_public_by_id": null,
+      "embedding_params": null,
+      "cache_ttl": null,
+      "dataset_query": {
+        "type": "native",
+        "database": 2,
+        "native": {
+          "query": "SELECT zona, tarifa, ROUND(SUM(monto_total_crc)) AS monto_crc\nFROM dw.v_facturacion_dia\nWHERE 1 = 1 [[AND zona = {{zona}}]] [[AND fecha_cr >= {{desde}}]] [[AND fecha_cr <= {{hasta}}]]\nGROUP BY zona, tarifa ORDER BY zona, tarifa",
+          "template-tags": {
+            "zona": {
+              "id": "t-zona",
+              "name": "zona",
+              "display-name": "Zona",
+              "type": "text"
+            },
+            "desde": {
+              "id": "t-desde",
+              "name": "desde",
+              "display-name": "Desde",
+              "type": "date"
+            },
+            "hasta": {
+              "id": "t-hasta",
+              "name": "hasta",
+              "display-name": "Hasta",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "id": 34,
+      "parameter_mappings": [],
+      "display": "bar",
+      "entity_id": "WWuFzB-wzVgBsATzIVfyR",
+      "collection_preview": true,
+      "last-edit-info": {
+        "id": 1,
+        "email": "admin@isw623.local",
+        "first_name": "Admin",
+        "last_name": "ISW623",
+        "timestamp": "2026-12-07T22:21:09.456718Z"
+      },
+      "visualization_settings": {
+        "graph.dimensions": [
+          "zona",
+          "tarifa"
+        ],
+        "stackable.stack_type": "stacked",
+        "graph.y_axis.title_text": "Monto facturado (₡)",
+        "graph.metrics": [
+          "monto_crc"
+        ]
+      },
+      "collection": {
+        "metabase.models.collection.root/is-root?": true,
+        "authority_level": null,
+        "name": "Nuestra Analítica",
+        "is_personal": false,
+        "id": "root",
+        "can_write": true
+      },
+      "metabase_version": "v0.50.26 (5a65f46)",
+      "parameters": [],
+      "created_at": "2026-12-07T22:21:09.446489Z",
+      "parameter_usage_count": 0,
+      "public_uuid": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Airflow con dependencias instaladas al construir la imagen (no al arrancar):
+# así la defensa no depende de internet. (El compose del curso usaba _PIP_ADDITIONAL_REQUIREMENTS,
+# que descarga paquetes cada vez que arranca el contenedor.)
+FROM apache/airflow:2.10.2
+RUN pip install --no-cache-dir duckdb psycopg2-binary pyarrow boto3
+# DuckDB lee Parquet de MinIO (s3://) con la extensión httpfs: se descarga AHORA, al construir, y queda en la imagen.
+# (sin esto, el DAG intentaría bajarla en la primera ejecución y fallaría sin internet.)
+RUN python -c "import duckdb; duckdb.connect().execute('INSTALL httpfs')"

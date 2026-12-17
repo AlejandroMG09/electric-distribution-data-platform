@@ -1,0 +1,14 @@
+{
+  "db": 2,
+  "cards": {
+    "kpi_perdida": 27,
+    "picos": 28,
+    "franjas": 29,
+    "perdida_zona": 30,
+    "perdida_dia": 31,
+    "atipicos": 32,
+    "averias": 33,
+    "facturacion": 34
+  },
+  "dashboard": 2
+}

@@ -1,0 +1,31 @@
+# Prueba SIN INTERNET (respaldo/prueba_sin_internet.txt). Uso, en una copia limpia del repo y con el entorno principal apagado:
+#   COMPOSE_PROJECT_NAME=isw623-sandbox COMPOSE_FILE="docker-compose.yml;docker-compose.offline.yml" docker compose up -d --pull never
+#   (en Linux/macOS el separador de COMPOSE_FILE es ":")  y luego ./scripts/bootstrap.sh
+# Todos los servicios quedan en una red interna (sin ruta al exterior). El único puente es "puente", un nginx que reenvía por TCP los puertos al host.
+networks:
+  aislada:
+    internal: true
+  host_bridge: {}
+
+x-aislado: &aislado
+  networks: [aislada]
+  ports: !reset []
+
+services:
+  postgres-fuente: *aislado
+  postgres-dw: *aislado
+  mongo: *aislado
+  redis: *aislado
+  kafka: *aislado
+  minio: *aislado
+  minio-init: {networks: [aislada]}
+  nifi: *aislado
+  airflow: *aislado
+  metabase: *aislado
+  tools: {networks: [aislada]}
+  puente:
+    image: nginx:alpine
+    networks: [aislada, host_bridge]
+    volumes: ["./sandbox/nginx_stream.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["8443:8443", "9000:9000", "9001:9001", "3000:3000", "8080:8080"]
+    depends_on: [minio, nifi, metabase, airflow]
